@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TypeWriter Sim — Classic Typewriter Experience</title>
+  <meta name="description" content="A beautiful, realistic typewriter simulator. Paste any text and watch it come to life with authentic sounds and animations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Ambient Background ─────────────────────────────────────────────── -->
+  <div class="bg-grain"></div>
+  <div class="ambient-glow"></div>
+
+  <!-- ── Page Shell ─────────────────────────────────────────────────────── -->
+  <div class="app-wrapper">
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-icon">🖨</span>
+        <div>
+          <h1 class="brand-title">TypeWriter Sim</h1>
+          <p class="brand-sub">Classic mechanical typewriter experience</p>
+        </div>
+      </div>
+      <div id="statusDot" class="status-dot idle" title="Status"></div>
+    </header>
+
+    <!-- Main -->
+    <main class="main-grid">
+
+      <!-- ── Left Panel: Input ──────────────────────────────────────────── -->
+      <section class="panel input-panel" aria-label="Input panel">
+        <div class="panel-header">
+          <span class="panel-icon">✏️</span>
+          <h2 class="panel-title">Your Text</h2>
+        </div>
+
+        <textarea
+          id="inputText"
+          class="text-input"
+          placeholder="Paste or type your text here…&#10;&#10;The quick brown fox jumps over the lazy dog."
+          aria-label="Text to type"
+          rows="10"
+        ></textarea>
+
+        <!-- Settings Row -->
+        <div class="settings-row">
+          <div class="setting-group">
+            <label class="setting-label" for="speedSlider">Speed</label>
+            <input id="speedSlider" type="range" min="0.25" max="4" step="0.25" value="1" class="slider" aria-label="Typing speed multiplier" />
+            <span id="speedValue" class="setting-value">1×</span>
+          </div>
+          <div class="setting-group">
+            <label class="setting-label" for="soundToggle">Sound</label>
+            <button id="soundToggle" class="toggle-btn active" aria-pressed="true" aria-label="Toggle sound">🔊</button>
+          </div>
+          <div class="setting-group">
+            <label class="setting-label" for="themeToggle">Theme</label>
+            <button id="themeToggle" class="toggle-btn" aria-pressed="false" aria-label="Toggle theme">🌙</button>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="btn-row">
+          <button id="startBtn"  class="btn btn-primary"   aria-label="Start typing">▶ Start</button>
+          <button id="pauseBtn"  class="btn btn-secondary" aria-label="Pause typing" disabled>⏸ Pause</button>
+          <button id="resetBtn"  class="btn btn-ghost"     aria-label="Reset">↺ Reset</button>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-wrap" aria-label="Typing progress">
+          <div class="progress-bar-track">
+            <div id="progressBar" class="progress-bar-fill" style="width:0%"></div>
+          </div>
+          <span id="progressLabel" class="progress-label">0 / 0 chars</span>
+        </div>
+      </section>
+
+      <!-- ── Right Panel: Typewriter Output ────────────────────────────── -->
+      <section class="panel output-panel" aria-label="Typewriter output">
+        <div class="panel-header">
+          <span class="panel-icon">📄</span>
+          <h2 class="panel-title">Typewriter Output</h2>
+          <button id="copyBtn" class="btn btn-ghost btn-sm" aria-label="Copy output" title="Copy text">📋 Copy</button>
+        </div>
+
+        <!-- Paper -->
+        <div class="paper-wrap">
+          <div class="paper-lines"></div>
+          <div id="output" class="paper-text" aria-live="polite" aria-atomic="false"></div>
+          <span id="cursor" class="cursor-blink" aria-hidden="true">|</span>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+          <div class="stat"><span class="stat-label">Words</span><span id="statWords"  class="stat-value">0</span></div>
+          <div class="stat"><span class="stat-label">Chars</span><span id="statChars"  class="stat-value">0</span></div>
+          <div class="stat"><span class="stat-label">Lines</span><span id="statLines"  class="stat-value">0</span></div>
+          <div class="stat"><span class="stat-label">WPM</span>  <span id="statWPM"    class="stat-value">—</span></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <p>TypeWriter Sim · Built with ♥ · <a href="https://github.com/swansi1987/typewriter" target="_blank" rel="noopener">View on GitHub</a></p>
+    </footer>
+
+  </div>
+
+  <!-- ── Key-press flash overlay ──────────────────────────────────────── -->
+  <div id="keyFlash" class="key-flash" aria-hidden="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
